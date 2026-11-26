@@ -23,7 +23,11 @@ for _ in `seq 0 60`; do
   STATUS=$(curl -s -o /dev/null -w "%{http_code}" --max-time 10 http://localhost:8080/api/v1/cart/ 2>/dev/null)
   if [[ "$STATUS" -ge 200 && "$STATUS" -lt 600 ]]; then
     echo "APIサービスがHTTPリクエストを受け付けています (HTTP $STATUS)。"
-    echo "APIサービスが起動しました。 http://$HOSTNAME.$_SANDBOX_ID.instruqt.io:3000 にアクセスしてみましょう。"
+    if [[ -n "$_SANDBOX_ID" ]]; then
+      echo "APIサービスが起動しました。 http://$HOSTNAME.$_SANDBOX_ID.instruqt.io:3000 にアクセスしてみましょう。"
+    else
+      echo "APIサービスが起動しました。 "
+    fi
     break;
   fi;
   echo -e "w \c";
