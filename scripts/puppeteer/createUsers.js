@@ -47,8 +47,8 @@ const HEADLESS = process.env.HEADLESS === 'false' ? false : 'new';
 
     const test = async (user) => {
         console.log(`User: ${user.email} Password: p@55w0rd`)
-        await page.goto(URL);
-        await page.waitForSelector('.account-setting-active', {visible: true});
+        await page.goto(URL, {timeout: 120000});
+        await page.waitForSelector('.account-setting-active', {visible: true, timeout: 120000});
         await wait(1000)
         await page.click('.account-setting-active')
         await page.waitForSelector('[href="/register"]', {visible: true});
@@ -71,7 +71,7 @@ const HEADLESS = process.env.HEADLESS === 'false' ? false : 'new';
         await page.waitForSelector('[href="/login"]', {visible: true});
         await page.click('[href="/login"]')
     }
-    await page.goto(URL);
+    await page.goto(URL, {timeout: 120000});
 
     for (let i = 0; i < users.length; i++) {
         try {
