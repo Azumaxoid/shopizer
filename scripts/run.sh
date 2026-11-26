@@ -1,6 +1,7 @@
 #!/bin/bash
 
 echo "環境構築を開始します。"
+cd ~/shopizer && git pull --ff-only origin main && echo "最新のスクリプトを取得しました。"
 cd ~/shopizer-shop-reactjs/
 echo "Front用サービスを起動します"
 npm run dev 2&>1 > /tmp/front.log &
